@@ -116,6 +116,10 @@ The style attribute appears frequently throughout CORAL, often used to set input
 
 ## i18n
 
+### CSS logical properties and RTL support
+
+The new CSS file includes [logical properties](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_logical_properties_and_values) instead of physical (top/bottom/left/right) properties to ensure that the site works in right-to-left writing directions.
+
 ### Labels and `<select>` options marked for translation
 
 While cleaning up form labels, I discovered quite a few strings in the labels and form options that were not marked for translation. These are now wrapped in `gettext()` functions.
