@@ -1,3 +1,18 @@
+This project is a major rewrite of the CORAL user interface focused on accessibility, internationalization, and mobile-first responsive layout principles. To reduce maintenance debt, it consolidates CSS, JS, and header and footer templates into the core directory. 
+
+The new UI features a two-level navigation bar, replacing the module switch dropdown.
+
+The update includes all modules, with a few exceptions:
+* most of the Reports interface
+* EBSCO Knowledgebase integrations
+* PIG-related files
+
+Note that the old module-specific CSS files have not yet been deleted. Additional cleanup tasks are listed in [Future Work](https://github.com/stephanieleary/coral-a11y-cleanup-2024/wiki/Future-Work).
+
+The new UI does not rely on a third-party CSS framework. It incorporates the [Bootstrap Reboot core styles](https://getbootstrap.com/docs/5.2/content/reboot/) and generally follows Bootstrap class naming conventions. The colors are a subset of the [Tailwind CSS palette](https://tailwindcss.com/docs/customizing-colors). The main CSS file includes light and dark color modes, print styles, and forced colors / high contrast mode support.
+
+Details of the accessibility and i18n work are explained below.
+
 ## Accessibility
 
 ### HTML 5 doctype
@@ -22,7 +37,7 @@ Because table markup is more verbose than modern layout methods, removing these 
 
 The extraneous tables have been removed and replaced with semantic HTML5 elements that have inherent landmark roles: `<header>, <main>, <nav>,` and `<footer>`. The arrow tables have been replaced with CSS rules.
 
-Tables that are correctly used for tabular data now contain proper header markup. Data tables with header rows now have proper header row markup and column scope attributes on the header cells. In the body rows, the cells containing the item titles have been marked up as row headings where it made sense to do so. 
+Tables that are correctly used for tabular data now contain proper header markup. Data tables with header rows now have proper header row markup and column `scope` attributes on the header cells. In the body rows, the cells containing the item titles have been marked up as row headings where it made sense to do so. 
 
 There are a handful of tables left to be addressed, mostly in pages with very tangled XHR data responses.
 
@@ -40,7 +55,7 @@ Every section of the page is now enclosed in a landmark, and long pages can now 
 
 The `<title>` element on every page should look like a breadcrumb trail in reverse, beginning with the most specific title data, followed by the section titles, and ending with the site title. For example, when looking at the account details for a specific resource, the title should be something like: `Accounts - [Resource Title] - Resource Module - CORAL`. The titles have been rearranged to follow this pattern. 
 
-Several CORAL interfaces use a JavaScript-based content loading mechanism for the innermost page content. These pages now have logic to prefix the document title with the most specific tab title. However, this is an area for future work, as the title change and `aria-controls` attributes on the navigation links may not be sufficient. (See WAI-ARIA Tab Panel pattern, below).
+Several CORAL interfaces use a JavaScript-based content loading mechanism for the innermost page content. These pages now have logic to prefix the document title with the most specific tab title. However, this is an area for future work, as the title change and `aria-controls` attributes on the navigation links may not be sufficient. See [WAI-ARIA Tab Panel pattern]((https://github.com/stephanieleary/coral-a11y-cleanup-2024/wiki/Future-Work#wai-aria-tab-panel-pattern-for-showhide-page-contents-testing-needed)) in [Future Work](https://github.com/stephanieleary/coral-a11y-cleanup-2024/wiki/Future-Work)).
 
 ### Buttons
 
