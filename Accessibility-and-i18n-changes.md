@@ -1,6 +1,6 @@
 ## Accessibility
 
-### HTML 5 doctype
+### HTML 5 `doctype`
 
 Many of CORAL’s accessibility issues cannot be resolved without changing the antiquated `doctype`. CORAL currently uses HTML 4, which does not support ARIA attributes or roles. HTML 5, which was released in 2008, is a prerequisite for almost every accessibility correction.
 
@@ -30,7 +30,7 @@ There are a handful of tables left to be addressed, mostly in pages with very ta
 
 Screen reader users rely on a virtual table of contents assembled using the page’s landmark sections and heading elements. It is also customary to include a skip link as the first focusable item on the page, which allows users to bypass the boilerplate site title and navigation that appears on every page. CORAL previously had none of these.
 
-The layout tables have been replaced with semantic HTML5 elements that have inherent landmark roles: `<header>, <main>, <nav>,` and `<footer>`. Search forms’ containers have been given the role=”search” attribute so that a “Search” landmark also appears in the table of contents.
+The layout tables have been replaced with semantic HTML5 elements that have inherent landmark roles: `<header>, <main>, <nav>,` and `<footer>`. Search forms’ containers have been given the `role="search"` attribute so that a “Search” landmark also appears in the table of contents.
 
 It is customary to use `<h1>` for the site title, `<h2>` for the individual page’s title, and `<h3>` through `<h6>` for any additional subheadings within the page content. These have been added throughout CORAL.
 
@@ -78,7 +78,7 @@ In some cases where the page data is refreshed in place, like search results, th
 
 In modules that show paginated tables, the list of page numbers is now written as follows:
 
-* Wrap the list in `<nav>` and use an unordered list for individual items. The `<nav>` tag should have an aria-label attribute, and the label should serve to distinguish this from the main navigation menu.
+* Wrap the list in `<nav>` and use an unordered list for individual items. The `<nav>` tag should have an `aria-label` attribute, and the label should serve to distinguish this from the main navigation menu.
 * User `aria-current="page"` on the current page link or the element containing the currently selected letter, if it is not marked up as a link.
 * On each page number link, use `aria-label` to prefix the numeric page number with the word "page" (that is, do not allow the page numbers to be read as a sequence of numbers without context). Example: `aria-label="Page [N]"`
 * Use `aria-label="first page, page [N]"` on the link to the first page and `aria-label="last page, page [N]"` on the link to the last page
@@ -112,7 +112,7 @@ Icons now have alt text. Font Awesome icons (which are not image files) have eit
 
 ### Eliminate inline styles
 
-The style attribute appears frequently throughout CORAL, often used to set inputs’ widths in pixels or override a text size or color. Most of these have been removed in favor of the centralized stylesheet. Any remaining style attributes should be removed as part of the future work.
+The `style` attribute appears frequently throughout CORAL, often used to set inputs’ widths in pixels or override a text size or color. Most of these have been removed in favor of the centralized stylesheet. Any remaining `style` attributes should be removed as part of the future work.
 
 ## i18n
 
