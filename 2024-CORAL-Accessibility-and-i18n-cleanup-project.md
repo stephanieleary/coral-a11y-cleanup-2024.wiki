@@ -42,6 +42,14 @@ The `<title>` element on every page should look like a breadcrumb trail in rever
 
 Several CORAL interfaces use a JavaScript-based content loading mechanism for the innermost page content. These pages now have logic to prefix the document title with the most specific tab title. However, this is an area for future work, as the title change and `aria-controls` attributes on the navigation links may not be sufficient. (See WAI-ARIA Tab Panel pattern, below).
 
+### Buttons
+
+Most links with `href` attributes beginning with `javascript:`, or `onclick` handlers instead of `href` attributes, have been converted to `<button>` elements. In general, when something is intended to open a modal dialog or trigger some other action on the page rather than taking the user to a different page, `<button>` is the correct element. Other options announce the wrong role, display the wrong cursor, or lack full keyboard support; see https://www.buttoncheatsheet.com/ for comparisons.
+
+### Show/hide toggles
+
+Most show/hide controls have been converted to [`<details>` and `<summary>` elements](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details) to simplify keyboard and screen reader support.
+
 ### Form labels
 
 There are numerous form fields in CORAL that did not have properly associated labels. While most inputs did have a visible `<label>` tag nearby, the label’s `for` attribute and the input’s ID were different, making them useless to screen reader users. These mismatched IDs have been corrected, and labels have been added where they were missing entirely.
